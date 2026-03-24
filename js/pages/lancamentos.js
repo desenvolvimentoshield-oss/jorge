@@ -52,10 +52,13 @@ const PageLancamentos = (() => {
   function abrirModal(id) {
     const { lancamentos, contas } = Store.getState();
     const l = id ? lancamentos.find(x => x.id === id) : null;
-    const partidas = l?.partidas || [
-      { contaId:'', tipo:'DEBITO', valor:0 },
-      { contaId:'', tipo:'CREDITO', valor:0 }
-    ];
+    const partidas = l?.partidas || Array.from({ length: 6 }, () => ({ contaId: '', tipo: 'CREDITO', valor: 0 }));
+    // No caso de novo lançamento, vamos marcar os 3 primeiros como DEBITO e os 3 últimos como CREDITO por conveniência
+    if (!l) {
+      partidas[0].tipo = 'DEBITO';
+      partidas[1].tipo = 'DEBITO';
+      partidas[2].tipo = 'DEBITO';
+    }
     partidaCount = partidas.length;
     const contasAnaliticas = contas.filter(c => c.aceitaLancamento).sort((a,b)=>a.codigo.localeCompare(b.codigo));
     const optContas = contasAnaliticas.map(c => `<option value="${c.id}">${escape(c.codigo)} — ${escape(c.nome)}</option>`).join('');

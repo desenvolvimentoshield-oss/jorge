@@ -70,6 +70,12 @@ const PageRelatorios = (() => {
       <div><label class="form-label">${label||'Mês'}</label>
         <select class="form-control" id="${prefix}-mes" onchange="${onchange}">${mesOptions('')}</select>
       </div>
+      <div style="display:flex;align-items:center;height:38px;padding:0 8px;">
+        <label style="font-size:11px;display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;">
+          <input type="checkbox" id="${prefix}-show-all" onchange="${onchange}"> 
+          Ocultar contas sem saldo
+        </label>
+      </div>
       <button class="btn btn-ghost btn-sm" onclick="window.print()" style="align-self:flex-end;height:38px;">🖨️ Imprimir</button>
     </div>`;
   }
@@ -143,11 +149,13 @@ const PageRelatorios = (() => {
     const empId = document.getElementById('bal-empresa')?.value || null;
     const ate = dateFiltro('ate', ano, mes);
     const de = null;
+    const hideZero = document.getElementById('bal-show-all')?.checked;
 
     function renderGrupo(parentId, indent) {
       const filhos = contas.filter(c => c.parentId === parentId).sort((a,b)=>a.codigo.localeCompare(b.codigo));
       return filhos.map(c => {
         const saldo = calcGrupo(c.id, ate, de, empId);
+        if (hideZero && Math.abs(saldo) < 0.01) return '';
         const subFilhos = contas.filter(x => x.parentId === c.id);
         const hasKids = subFilhos.length > 0;
         let rows = `<tr class="${c.nivel<=2?'group-row':''}">
@@ -207,6 +215,7 @@ const PageRelatorios = (() => {
     const ate = dateFiltro('ate', ano, mes);
     const de = dateFiltro('de', ano, mes);
     const ateAnterior = de ? new Date(de).toISOString().slice(0,10).replace(/\d+$/, d => String(parseInt(d)-1).padStart(2,'0')) : null;
+    const hideZero = document.getElementById('balt-show-all')?.checked;
 
     const analiticas = contas.filter(c => c.aceitaLancamento).sort((a,b)=>a.codigo.localeCompare(b.codigo));
     if (analiticas.length === 0) return '<div class="empty-state"><div class="empty-icon">📋</div><h3>Sem contas analíticas</h3></div>';
@@ -216,7 +225,7 @@ const PageRelatorios = (() => {
       const saldoAnt = calcSaldo(c, ateAnterior, null, empId);
       const { debitos, creditos } = Store.getMovimentos(c.id, de, ate, empId);
       const saldoFinal = calcSaldo(c, ate, null, empId);
-      if (saldoAnt===0 && debitos===0 && creditos===0 && saldoFinal===0) return '';
+      if ((hideZero || (saldoAnt===0 && debitos===0 && creditos===0)) && Math.abs(saldoFinal) < 0.01 && Math.abs(debitos) < 0.01 && Math.abs(creditos) < 0.01) return '';
       const sAnteriorD = c.natureza==='DEVEDORA' && saldoAnt>0 ? saldoAnt : 0;
       const sAnteriorC = c.natureza==='CREDORA' && saldoAnt>0 ? saldoAnt : 0;
       const sFinalD = c.natureza==='DEVEDORA' && saldoFinal>0 ? saldoFinal : 0;

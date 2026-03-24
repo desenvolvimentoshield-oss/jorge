@@ -12,6 +12,7 @@ window.App = {
     'plano-contas': { title: 'Plano de Contas', icon: '📊', module: 'PagePlanoContas' },
     lancamentos: { title: 'Lançamentos', icon: '📒', module: 'PageLancamentos' },
     relatorios: { title: 'Relatórios', icon: '📈', module: 'PageRelatorios' },
+    saldos: { title: 'Saldos Iniciais', icon: '💰', module: 'PageSaldos' },
     usuarios: { title: 'Controle de Acessos', icon: '👥', module: 'PageUsuarios' },
   },
 
@@ -46,6 +47,7 @@ window.App = {
       'plano-contas': typeof PagePlanoContas !== 'undefined' ? PagePlanoContas : null,
       lancamentos: typeof PageLancamentos !== 'undefined' ? PageLancamentos : null,
       relatorios: typeof PageRelatorios !== 'undefined' ? PageRelatorios : null,
+      saldos: typeof PageSaldos !== 'undefined' ? PageSaldos : null,
       usuarios: typeof PageUsuarios !== 'undefined' ? PageUsuarios : null
     };
     
