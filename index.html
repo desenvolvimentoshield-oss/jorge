@@ -1,0 +1,151 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXTRATUS — Contabilidade Consultiva</title>
+  <meta name="description" content="EXTRATUS: Contabilidade Consultiva. Plano de contas, lançamentos, balanço e DRE.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ═══ LOGIN OVERLAY ══════════════════════════════════════ -->
+  <div id="login-overlay" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#f1f5f9;z-index:9999;display:flex;align-items:center;justify-content:center;">
+    <div style="background:#fff;padding:40px;border-radius:12px;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);width:100%;max-width:400px;text-align:center;">
+      <img src="logo.png" alt="EXTRATUS" style="width:100%;max-width:240px;margin-bottom:32px;object-fit:contain;">
+      <h2 style="font-size:24px;font-weight:800;color:#0f172a;margin-bottom:8px;">Acesso ao Sistema</h2>
+      <p style="color:#64748b;margin-bottom:24px;font-size:14px;">Faça login para acessar o seu ambiente seguro.</p>
+      
+      <form onsubmit="App.login(event)">
+        <div class="form-group" style="text-align:left;">
+          <label class="form-label">Email</label>
+          <input class="form-control" type="email" id="login-email" required placeholder="seu@email.com">
+        </div>
+        <div class="form-group" style="text-align:left;">
+          <label class="form-label">Senha</label>
+          <input class="form-control" type="password" id="login-senha" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:16px;padding:12px;">Entrar no Sistema</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="app-container" id="app-container" style="display:none;">
+
+    <!-- ═══ SIDEBAR ═══════════════════════════════════════ -->
+    <aside class="sidebar">
+      <div class="sidebar-logo" style="padding: 24px 16px 16px 16px;">
+        <img src="logo.png" alt="EXTRATUS" style="width: 100%; max-height: 80px; object-fit: contain; background: white; padding: 8px; border-radius: 8px;" onerror="this.style.display='none'">
+      </div>
+
+      <div class="sidebar-section" id="menu-admin" style="display:none;">
+        <div class="sidebar-section-title">Administração MASTER</div>
+        <ul>
+          <li class="nav-item" data-page="usuarios" onclick="App.navigate('usuarios')">
+            <span class="nav-icon">👥</span> Controle de Acessos
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Principal</div>
+        <ul>
+          <li class="nav-item active" data-page="home" onclick="App.navigate('home')">
+            <span class="nav-icon">🏠</span> Home
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Cadastros</div>
+        <ul>
+          <li class="nav-item" data-page="empresas" onclick="App.navigate('empresas')">
+            <span class="nav-icon">🏢</span> Empresas
+          </li>
+          <li class="nav-item" data-page="contadores" onclick="App.navigate('contadores')">
+            <span class="nav-icon">👤</span> Contadores
+          </li>
+          <li class="nav-item" data-page="plano-contas" onclick="App.navigate('plano-contas')">
+            <span class="nav-icon">📊</span> Plano de Contas
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Contabilidade</div>
+        <ul>
+          <li class="nav-item" data-page="lancamentos" onclick="App.navigate('lancamentos')">
+            <span class="nav-icon">📒</span> Lançamentos
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Relatórios</div>
+        <ul>
+          <li class="nav-item" data-page="relatorios" onclick="App.navigate('relatorios')">
+            <span class="nav-icon">📈</span> Relatórios
+          </li>
+        </ul>
+      </div>
+
+      <div style="margin-top:auto;padding:16px 12px;border-top:1px solid rgba(255,255,255,.07);">
+        <div style="font-size:10px;color:rgba(255,255,255,.25);text-align:center;">
+          EXTRATUS v2.0 &mdash; 2026<br>
+          Multi-Tenant Cloud Ready
+        </div>
+      </div>
+    </aside>
+
+    <!-- ═══ MAIN CONTENT ══════════════════════════════════ -->
+    <div class="main">
+      <header class="topbar">
+        <div id="topbar-title" class="topbar-title">🏠 Home</div>
+        <div class="topbar-right">
+          <div style="display:flex;align-items:center;gap:16px;">
+            <div style="font-size:12px;color:#64748b;">📅 <span id="data-atual"></span></div>
+            <div style="display:flex;align-items:center;gap:8px;padding-left:16px;border-left:1px solid #e2e8f0;">
+              <span style="font-size:24px;">👤</span>
+              <div style="display:flex;flex-direction:column;line-height:1.2;">
+                <span id="logged-user-email" style="font-weight:700;font-size:13px;color:#0f172a;"></span>
+                <span id="logged-user-role" style="font-size:10px;color:#64748b;text-transform:uppercase;"></span>
+              </div>
+              <button class="btn btn-ghost btn-sm" onclick="App.logout()" title="Sair do Sistema">Sair</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- Pages -->
+        <div class="page active" id="page-home"></div>
+        <div class="page" id="page-empresas"></div>
+        <div class="page" id="page-contadores"></div>
+        <div class="page" id="page-plano-contas"></div>
+        <div class="page" id="page-lancamentos"></div>
+        <div class="page" id="page-relatorios"></div>
+        <div class="page" id="page-usuarios"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ TOAST CONTAINER ═══════════════════════════════ -->
+  <div id="toast-container"></div>
+
+  <!-- ═══ SCRIPTS ════════════════════════════════════════ -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/pages/empresas.js"></script>
+  <script src="js/pages/contadores.js"></script>
+  <script src="js/pages/plano-contas.js"></script>
+  <script src="js/pages/lancamentos.js"></script>
+  <script src="js/pages/relatorios.js"></script>
+  <script src="js/pages/usuarios.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Set current date in topbar
+    document.getElementById('data-atual').textContent = new Date().toLocaleDateString('pt-BR', {
+      weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'
+    });
+  </script>
+</body>
+</html>
